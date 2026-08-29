@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3 uid="uid://ubaa4fn88t6f"]
+
+[ext_resource type="Script" uid="uid://dkpkv65svx4px" path="res://scripts/enemy.gd" id="1_7p1mj"]
+[ext_resource type="Texture2D" uid="uid://fx4byvt4nim" path="res://assets/Asteroid.png" id="2_md0e3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_md0e3"]
+radius = 18.0
+
+[node name="Enemy" type="Area2D"]
+process_mode = 1
+script = ExtResource("1_7p1mj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_md0e3")
+
+[node name="ColorRect" type="ColorRect" parent="CollisionShape2D"]
+visible = false
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
+self_modulate = Color(18.892157, 18.892157, 18.892157, 1)
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(18.892157, 18.892157, 18.892157, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="CollisionShape2D"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -47.0
+offset_top = -49.0
+offset_right = 49.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_md0e3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
